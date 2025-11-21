@@ -29,7 +29,7 @@ export default function Game2048() {
     addRandomTile(newBoard);
     addRandomTile(newBoard);
     setBoard(newBoard);
-  }, []);
+  });
 
   function addRandomTile(b: number[][]) {
     const empty: [number, number][] = [];
@@ -49,8 +49,7 @@ export default function Game2048() {
     let moved = false;
     let gained = 0;
 
-    const iterate = (indices: number[]) => {
-      const line = indices.map(i => newBoard[i]);
+    const iterate = (line: number[]) => {
       const filtered = line.filter(v => v !== 0);
       const merged: number[] = [];
       let skip = false;
@@ -70,8 +69,8 @@ export default function Game2048() {
 
     if (direction === "left" || direction === "right") {
       for (let r = 0; r < GRID_SIZE; r++) {
-        const indices = direction === "left" ? [...Array(GRID_SIZE).keys()] : [...Array(GRID_SIZE).keys()].reverse();
-        const newLine = iterate(indices);
+        const line = newBoard[r];
+        const newLine = iterate(line);
         for (let c = 0; c < GRID_SIZE; c++) {
           if (newBoard[r][c] !== newLine[c]) moved = true;
           newBoard[r][c] = newLine[c];
@@ -79,8 +78,8 @@ export default function Game2048() {
       }
     } else {
       for (let c = 0; c < GRID_SIZE; c++) {
-        const indices = direction === "up" ? [...Array(GRID_SIZE).keys()] : [...Array(GRID_SIZE).keys()].reverse();
-        const newLine = iterate(indices);
+        const line = newBoard.map(row => row[c]);
+        const newLine = iterate(line);
         for (let r = 0; r < GRID_SIZE; r++) {
           if (newBoard[r][c] !== newLine[r]) moved = true;
           newBoard[r][c] = newLine[r];
